@@ -3,3 +3,6 @@ spring:
         url : jdbc:mysql://localhost:3308/gestao_treino
         username: ${MYSQL_USER}
         password: ${MYSQL_PASSWORD}
+
+    config:
+        import: optional:file:../.env[.properties]   # rodando de dentro de backend/

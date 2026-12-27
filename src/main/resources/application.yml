@@ -1,5 +1,0 @@
-spring:
-    datasource:
-        url : jdbc:mysql://localhost:3308/gestao_treino
-        username: banco_usuario
-        password: senha_admin

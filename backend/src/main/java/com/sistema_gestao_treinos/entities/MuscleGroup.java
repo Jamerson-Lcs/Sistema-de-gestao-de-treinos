@@ -11,9 +11,9 @@ public class MuscleGroup implements Serializable {
 
     /*--------------------Attributes--------------------*/
 
+    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Getter
     private Long muscleGroupId;
 
     @Getter
@@ -28,11 +28,14 @@ public class MuscleGroup implements Serializable {
     @ManyToMany(mappedBy = "muscleGroupList")
     private List<Muscle> muscles = new ArrayList<>() ;
 
-
+    @ManyToMany
+    @JoinTable(name = "muscleGroup_exerciseTable",
+            joinColumns = @JoinColumn(name = "muscleGroup_id"),
+            inverseJoinColumns = @JoinColumn(name = "exercise_id") )
     private List<Exercise> exercises = new ArrayList<>();
 
     @Getter
-    private boolean active;
+    private boolean status;// true mean activated, false mean disabled
 
 
     /*------------------Constructors-------------------*/
@@ -99,11 +102,11 @@ public class MuscleGroup implements Serializable {
     }
 
     public void active(){
-        this.active = true;
+        this.status = true;
     }
 
     public void disable(){
-        this.active = false;
+        this.status = false;
     }
 
 

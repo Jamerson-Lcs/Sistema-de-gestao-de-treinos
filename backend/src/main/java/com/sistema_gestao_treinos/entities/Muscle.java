@@ -13,9 +13,9 @@ import java.util.Objects;
 public class Muscle implements Serializable {
 
     /*---------------Attributes----------------*/
+    @Getter
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Getter
     private Long muscleId;
 
     @Getter
@@ -31,7 +31,7 @@ public class Muscle implements Serializable {
     private List<MuscleGroup> muscleGroupList = new ArrayList<>();
 
     @Getter
-    private boolean active;
+    private boolean status; // true mean activated, false mean disabled
 
     /*---------------Constructors-------------------*/
     public Muscle() {
@@ -84,10 +84,10 @@ public class Muscle implements Serializable {
     }
 
     public void active(){
-        this.active = true;
+        this.status = true;
     }
 
     public void disable(){
-        this.active = false;
+        this.status = false;
     }
 }
